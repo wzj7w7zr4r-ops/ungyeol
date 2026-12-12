@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>運結 운결 | 나의 타고난 결을 읽다</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --paper:#eee7d9;
+  --ink:#252923;
+  --navy:#263c4b;
+  --red:#a64e3e;
+  --gold:#a28a60;
+  --muted:#827b6e;
+  --line:#c9bdab;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Serif KR',serif;
+  font-weight:300;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  opacity:.17;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  z-index:5;
+}
+header{
+  height:78px;padding:0 8%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:relative;z-index:2;
+}
+.logo{font-size:25px;letter-spacing:5px;font-weight:600}
+.logo small{font-size:11px;letter-spacing:2px;color:var(--muted);margin-left:8px}
+nav{display:flex;gap:30px;font-size:12px;color:#655f54}
+nav a{color:inherit;text-decoration:none}
+.hero{
+  min-height:650px;padding:85px 8% 60px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-content{position:relative;z-index:1;max-width:570px}
+.eyebrow{font-size:11px;letter-spacing:5px;color:var(--red);margin-bottom:28px}
+h1{font-size:clamp(38px,6vw,65px);font-weight:400;line-height:1.5;letter-spacing:-2px;margin:0 0 22px}
+.hero-desc{font-size:14px;line-height:2.3;color:#70695d}
+.hero-art{
+  position:absolute;right:1%;top:4%;
+  width:59%;height:90%;opacity:.88;
+}
+.hero-art svg{width:100%;height:100%}
+.seal{
+  margin-top:40px;width:76px;height:76px;
+  border:1px solid var(--red);color:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;line-height:1.2;text-align:center;
+  transform:rotate(-7deg);
+}
+.seal span{transform:rotate(7deg)}
+.section{padding:90px 8%;position:relative}
+.section-head{text-align:center;margin-bottom:55px}
+.section-label{font-size:11px;letter-spacing:4px;color:var(--red)}
+.section-title{font-size:30px;font-weight:400;margin:17px 0}
+.section-desc{font-size:13px;line-height:2;color:var(--muted)}
+.form-section{background:#e6dece}
+.form-wrap{max-width:760px;margin:auto}
+.book{
+  position:relative;
+  background:#f3ede1;
+  padding:45px clamp(22px,6vw,65px);
+  box-shadow:0 12px 35px #51452a12;
+  border-top:1px solid #cbbda5;
+  border-bottom:1px solid #cbbda5;
+}
+.book:before{
+  content:"";position:absolute;left:18px;top:18px;bottom:18px;
+  width:1px;background:#d7cbb9;
+}
+.book:after{
+  content:"";position:absolute;right:18px;top:18px;bottom:18px;
+  width:1px;background:#d7cbb9;
+}
+.field{margin-bottom:30px}
+.field-label{display:block;font-size:13px;margin-bottom:13px;color:#655d50}
+input,select{
+  font-family:inherit;color:var(--ink);
+  background:transparent;border:none;
+  border-bottom:1px solid #b9ac98;
+  border-radius:0;padding:13px 3px;
+  width:100%;font-size:15px;outline:none;
+}
+input:focus,select:focus{border-bottom:2px solid var(--navy)}
+input::placeholder{color:#aaa091}
+.calendar-choice{display:flex;gap:25px;margin:10px 0}
+.choice{
+  cursor:pointer;font-size:13px;color:#83796a;
+  padding:7px 0;border-bottom:1px solid transparent;
+}
+.choice.active{color:var(--navy);border-color:var(--red)}
+.time-row{display:flex;gap:12px;align-items:center}
+.time-row select{flex:1;min-width:0}
+.unknown{
+  display:flex;gap:10px;align-items:center;
+  font-size:12px;color:#766e61;margin-top:16px;cursor:pointer;
+}
+.unknown input{width:15px;height:15px;accent-color:var(--navy)}
+.submit{
+  display:block;margin:42px auto 0;
+  width:190px;height:60px;
+  border:1px solid var(--navy);
+  background:var(--navy);color:#f3ebdc;
+  font-family:inherit;font-size:14px;
+  letter-spacing:2px;cursor:pointer;
+  transition:.25s;
+  clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);
+}
+.submit:hover{background:var(--red);border-color:var(--red)}
+.notice{text-align:center;font-size:11px;color:#8c8171;margin-top:20px;line-height:2}
+.result-note{
+  display:none;margin-top:28px;padding:20px;
+  border:1px solid var(--line);text-align:center;
+  font-size:13px;line-height:2;
+}
+footer{
+  padding:35px 8%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  font-size:11px;color:#81796d;
+}
+@media(max-width:700px){
+  header{height:65px;padding:0 6%}
+  nav{gap:12px;font-size:10px}
+  .logo{font-size:21px}
+  .logo small{display:none}
+  .hero{min-height:580px;padding:75px 7%;align-items:flex-start}
+  .hero-art{width:100%;height:60%;top:38%;right:-15%;opacity:.65}
+  .hero-content{max-width:100%}
+  .hero-desc{font-size:12px}
+  .section{padding:70px 6%}
+  .book{padding:38px 27px}
+  footer{padding:25px 6%;gap:15px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">運結 <small>운결</small></div>
+  <nav>
+    <a href="#meaning">운결의 뜻</a>
+    <a href="#reading">사주 들여다보기</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="meaning">
+  <div class="hero-content">
+    <div class="eyebrow">運結 · THE GRAIN OF DESTINY</div>
+    <h1>나의 타고난<br>결을 읽다</h1>
+    <p class="hero-desc">
+      태어난 순간에 담긴 기운을 바탕으로<br>
+      나의 본성과 삶의 흐름을 들여다봅니다.<br>
+      운명에 깃든 결, 삶과 삶을 잇는 이야기.
+    </p>
+    <div class="seal"><span>運<br>結</span></div>
+  </div>
+
+  <div class="hero-art">
+    <svg viewBox="0 0 750 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="515" cy="175" r="75" fill="#B4A17D" opacity=".38"/>
+      <path d="M0 410 Q130 285 245 350 Q360 190 485 315 Q610 180 750 300 L750 600 L0 600Z" fill="#344B56" opacity=".78"/>
+      <path d="M0 470 Q150 335 270 410 Q430 260 560 380 Q665 295 750 360 L750 600 L0 600Z" fill="#293D46" opacity=".8"/>
+      <path d="M0 520 Q170 390 330 470 Q480 350 620 440 Q700 395 750 420 L750 600 L0 600Z" fill="#1F3037" opacity=".8"/>
+      <path d="M80 390 Q170 350 250 385 M390 345 Q470 295 545 330 M580 400 Q655 360 710 375" stroke="#D4C8AD" stroke-width="2" opacity=".5"/>
+      <path d="M0 535 Q150 490 260 520 T520 510 T750 485" stroke="#D1C1A2" stroke-width="1" opacity=".5"/>
+      <path d="M100 220 Q180 185 250 220 Q310 245 370 220 M300 125 Q380 90 445 125" stroke="#9A988C" stroke-width="2" opacity=".4"/>
+      <path d="M510 510 Q520 475 535 510 M540 510 Q550 460 570 510" stroke="#B8AA8E" stroke-width="2" opacity=".6"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section form-section" id="reading">
+  <div class="section-head">
+    <div class="section-label">YOUR BIRTH · YOUR OWN GRAIN</div>
+    <h2 class="section-title">태어난 순간을 알려주세요</h2>
+    <p class="section-desc">
+      한 사람의 삶을 이루는 기운을 살피기 위한<br>
+      첫 번째 기록입니다.
+    </p>
+  </div>
+
+  <div class="form-wrap">
+    <form class="book" id="birthForm">
+      <div class="field">
+        <label class="field-label" for="name">01 · 이름 또는 호칭</label>
+        <input id="name" type="text" placeholder="어떻게 불러드릴까요?" maxlength="20" required>
+      </div>
+
+      <div class="field">
+        <span class="field-label">02 · 태어난 날의 기준</span>
+        <div class="calendar-choice">
+          <span class="choice active" data-calendar="solar">양력</span>
+          <span class="choice" data-calendar="lunar">음력</span>
+        </div>
+        <input id="birthDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="birthTime">03 · 태어난 시각</label>
+        <div class="time-row">
+          <select id="birthTime">
+            <option value="">시 선택</option>
+            <option value="23">23시</option>
+            <option value="0">00시</option>
+            <option value="1">01시</option>
+            <option value="2">02시</option>
+            <option value="3">03시</option>
+            <option value="4">04시</option>
+            <option value="5">05시</option>
+            <option value="6">06시</option>
+            <option value="7">07시</option>
+            <option value="8">08시</option>
+            <option value="9">09시</option>
+            <option value="10">10시</option>
+            <option value="11">11시</option>
+            <option value="12">12시</option>
+            <option value="13">13시</option>
+            <option value="14">14시</option>
+            <option value="15">15시</option>
+            <option value="16">16시</option>
+            <option value="17">17시</option>
+            <option value="18">18시</option>
+            <option value="19">19시</option>
+            <option value="20">20시</option>
+            <option value="21">21시</option>
+            <option value="22">22시</option>
+          </select>
+          <select id="birthMinute">
+            <option value="0">정각</option>
+            <option value="15">15분</option>
+            <option value="30">30분</option>
+            <option value="45">45분</option>
+          </select>
+        </div>
+        <label class="unknown">
+          <input type="checkbox" id="unknownTime">
+          태어난 시간을 모르시나요?
+        </label>
+      </div>
+
+      <button class="submit" type="submit">나의 사주 들여다보기</button>
+      <p class="notice">입력 정보는 현재 화면에서만 사용됩니다.<br>정확한 사주 계산 기능은 다음 개발 단계에서 연결됩니다.</p>
+      <div class="result-note" id="resultNote"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>運結 · 운결</div>
+  <div>운명에 깃든 결, 삶의 흐름과 연결</div>
+  <div>© 2026 UNGYEOL</div>
+</footer>
+
+<script>
+let calendar = "solar";
+
+document.querySelectorAll(".choice").forEach(choice => {
+  choice.addEventListener("click", () => {
+    document.querySelectorAll(".choice").forEach(item => item.classList.remove("active"));
+    choice.classList.add("active");
+    calendar = choice.dataset.calendar;
+  });
+});
+
+const unknownTime = document.getElementById("unknownTime");
+const birthTime = document.getElementById("birthTime");
+const birthMinute = document.getElementById("birthMinute");
+
+unknownTime.addEventListener("change", () => {
+  birthTime.disabled = unknownTime.checked;
+  birthMinute.disabled = unknownTime.checked;
+  birthTime.style.opacity = unknownTime.checked ? ".35" : "1";
+  birthMinute.style.opacity = unknownTime.checked ? ".35" : "1";
+});
+
+document.getElementById("birthForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const date = document.getElementById("birthDate").value;
+
+  if (!date) {
+    alert("태어난 날짜를 입력해 주세요.");
+    return;
+  }
+
+  if (!unknownTime.checked && !birthTime.value) {
+    alert("태어난 시각을 선택하거나 시간 미상을 체크해 주세요.");
+    return;
+  }
+
+  const note = document.getElementById("resultNote");
+  note.style.display = "block";
+  note.innerHTML = "<strong>" + name + "님의 기록이 준비되었습니다.</strong><br>" +
+    "생년월일: " + date + "<br>" +
+    "달력 기준: " + (calendar === "solar" ? "양력" : "음력") + "<br>" +
+    "태어난 시각: " + (unknownTime.checked ? "미상" : birthTime.value + "시 " + birthMinute.value + "분") +
+    "<br><br>현재는 디자인 시제품입니다. 실제 명리학 계산 기능은 다음 단계에서 연결할 예정입니다.";
+
+  note.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+</script>
+</body>
+</html>
